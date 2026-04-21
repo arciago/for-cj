@@ -1,40 +1,166 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Special Message for CJ</title>
-    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg-color: #e5d9c6;
-            --env-color: #f3e5ab;
-            --env-border: #d4c48a;
-            --letter-bg: #fffcf5;
-            --accent: #d66d67;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For CJ 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, #f6f1eb, #e9dfd2);
+      font-family: 'Courier New', monospace;
+      overflow: hidden;
+    }/* soft retro grain */
+body::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+  opacity: 0.25;
+  pointer-events: none;
+}
 
-        body {
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: var(--bg-color);
-            background-image: radial-gradient(#d1c3af 1px, transparent 1px);
-            background-size: 20px 20px;
-            overflow: hidden;
-            font-family: 'Courier Prime', monospace;
-        }
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: fadeIn 1.2s ease;
+}
 
-        /* Entrance Animation */
-        .wrapper {
-            position: relative;
-            transform: translateY(-100vh);
-            animation: dropIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-            cursor: pointer;
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ENVELOPE */
+.envelope {
+  width: 220px;
+  height: 140px;
+  background: #e6d3bd;
+  position: relative;
+  border: 2px solid #b89b7a;
+  box-shadow: 6px 6px 0 #b89b7a;
+  cursor: pointer;
+  transform: translateY(-80px);
+  opacity: 0;
+  animation: dropIn 1.2s ease forwards;
+  transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+  transform: translateY(-80px) scale(1.03);
+}
+
+@keyframes dropIn {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.flap {
+  position: absolute;
+  top: -70px;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 110px solid transparent;
+  border-right: 110px solid transparent;
+  border-bottom: 70px solid #d8c2a8;
+}
+
+/* LETTER */
+.letter {
+  position: absolute;
+  width: 300px;
+  max-width: 85vw;
+  background: #fffaf3;
+  border: 2px solid #b89b7a;
+  box-shadow: 8px 8px 0 #b89b7a;
+  padding: 20px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all 0.5s ease;
+  cursor: pointer;
+}
+
+.letter.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.letter p {
+  font-size: 14px;
+  color: #4a3f35;
+  line-height: 1.6;
+}
+
+.title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* hidden until click */
+.hidden {
+  display: none;
+}
+
+  </style>
+</head>
+<body>  <div class="stage"><!-- Envelope -->
+<div class="envelope" id="envelope" onclick="openLetter()">
+  <div class="flap"></div>
+</div>
+
+<!-- Letter -->
+<div class="letter hidden" id="letter" onclick="closeLetter()">
+  <p class="title">happiest birthday, cj! 💞</p>
+
+  <p>
+    i hope that this day will make u feel extra special and loved. i‘m wishing you more wins, more growth, and more blessings this year. sana ma-achieve mo lahat ng goals mo and maging happy ka sa lahat ng ginagawa mo.
+  </p>
+
+  <p>here‘s to brighter days ahead!</p>
+
+  <div class="footer">
+    april 21, 2026<br/>
+    from arman and orens
+  </div>
+</div>
+
+  </div>  <script>
+    function openLetter() {
+      document.getElementById('envelope').style.transform = "translateY(30px) scale(0.9)";
+      document.getElementById('envelope').style.opacity = "0";
+
+      setTimeout(() => {
+        document.getElementById('letter').classList.remove('hidden');
+        document.getElementById('letter').classList.add('show');
+      }, 400);
+    }
+
+    function closeLetter() {
+      document.getElementById('letter').classList.remove('show');
+
+      setTimeout(() => {
+        document.getElementById('letter').classList.add('hidden');
+        document.getElementById('envelope').style.opacity = "1";
+        document.getElementById('envelope').style.transform = "translateY(0) scale(1)";
+      }, 300);
+    }
+  </script></body>
+</html>            cursor: pointer;
         }
 
         @keyframes dropIn {
