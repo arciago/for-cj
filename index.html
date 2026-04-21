@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For CJ 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f4f1ee;
+      font-family: 'Courier New', monospace;
+    }.container {
+  text-align: center;
+}
+
+.envelope {
+  width: 200px;
+  height: 120px;
+  background: #e8d8c4;
+  position: relative;
+  cursor: pointer;
+  border: 2px solid #c2a98d;
+  box-shadow: 4px 4px 0px #c2a98d;
+  transition: transform 0.3s;
+}
+
+.envelope:hover {
+  transform: scale(1.05);
+}
+
+.flap {
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-bottom: 60px solid #d4bfa3;
+  position: absolute;
+  top: -60px;
+  left: 0;
+}
+
+.letter {
+  width: 250px;
+  height: 300px;
+  background: #fffaf3;
+  border: 2px solid #c2a98d;
+  box-shadow: 4px 4px 0px #c2a98d;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  padding: 20px;
+  opacity: 0;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.letter.open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.text {
+  display: none;
+  font-size: 14px;
+  color: #4a3f35;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.text.show {
+  display: block;
+}
+
+.date {
+  margin-top: 15px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+  </style>
+</head>
+<body>  <div class="container">
+    <div class="envelope" onclick="openLetter()">
+      <div class="flap"></div>
+    </div>
+  </div>  <div class="letter" id="letter" onclick="showText()">
+    <div class="text" id="text">
+      <p>happiest birthday, cj! 💞</p><p>
+    i hope that this day will make u feel extra special and loved. i‘m wishing you more wins, more growth, and more blessings this year. sana ma-achieve mo lahat ng goals mo and maging happy ka sa lahat ng ginagawa mo.
+  </p>
+
+  <p>here‘s to brighter days ahead!</p>
+
+  <div class="date">
+    april 21, 2026<br>
+    from arman & orens
+  </div>
+</div>
+
+  </div>  <script>
+    function openLetter() {
+      document.getElementById('letter').classList.add('open');
+    }
+
+    function showText() {
+      document.getElementById('text').classList.add('show');
+    }
+  </script></body>
+</html>
