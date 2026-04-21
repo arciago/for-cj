@@ -1,39 +1,201 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For CJ 💌</title>
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #f4f1ee;
-      font-family: 'Courier New', monospace;
-    }.container {
-  text-align: center;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message for CJ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #e5d9c6;
+            --env-color: #f3e5ab;
+            --env-border: #d4c48a;
+            --letter-bg: #fffcf5;
+            --accent: #d66d67;
+        }
 
-.envelope {
-  width: 200px;
-  height: 120px;
-  background: #e8d8c4;
-  position: relative;
-  cursor: pointer;
-  border: 2px solid #c2a98d;
-  box-shadow: 4px 4px 0px #c2a98d;
-  transition: transform 0.3s;
-}
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#d1c3af 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow: hidden;
+            font-family: 'Courier Prime', monospace;
+        }
 
-.envelope:hover {
-  transform: scale(1.05);
-}
+        /* Entrance Animation */
+        .wrapper {
+            position: relative;
+            transform: translateY(-100vh);
+            animation: dropIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            cursor: pointer;
+        }
 
-.flap {
-  width: 0;
-  height: 0;
+        @keyframes dropIn {
+            to { transform: translateY(0); }
+        }
+
+        /* Envelope Container */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: var(--env-color);
+            border-bottom-left-radius: 6px;
+            border-bottom-right-radius: 6px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* The Letter inside */
+        .letter {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 90%;
+            background: var(--letter-bg);
+            padding: 20px;
+            box-sizing: border-box;
+            transition: 0.5s ease-in-out;
+            z-index: 2;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .letter-content {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .letter-content h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent);
+            margin-top: 0;
+        }
+
+        .letter-date {
+            font-size: 10px;
+            text-align: right;
+            margin-bottom: 10px;
+            color: #888;
+        }
+
+        .sender {
+            margin-top: 15px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        /* Envelope Flaps */
+        .envelope-wrapper::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 4;
+            border-top: 110px solid transparent;
+            border-right: 160px solid var(--env-border);
+            border-bottom: 110px solid var(--env-border);
+            border-left: 160px solid var(--env-border);
+            border-radius: 0 0 6px 6px;
+        }
+
+        /* Top Flap */
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-top: 115px solid var(--env-border);
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            transition: transform 0.4s 0.4s ease;
+            z-index: 5;
+        }
+
+        /* Interaction States */
+        .wrapper.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+            transition: transform 0.4s ease, z-index 0.2s 0.2s;
+        }
+
+        .wrapper.open .letter {
+            height: 380px;
+            bottom: 50px;
+            transition: 0.6s 0.5s ease-in-out;
+            z-index: 6;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        /* Decorative Stamp */
+        .stamp {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .wrapper.open .stamp {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper" onclick="this.classList.toggle('open')">
+        <div class="envelope-wrapper">
+            <div class="flap"></div>
+            <div class="stamp">❤</div>
+            <div class="letter">
+                <div class="letter-date" id="currentDate"></div>
+                <div class="letter-content">
+                    <h2>happiest birthday, cj! 💞</h2>
+                    <p>
+                        i hope that this day will make u feel extra special and loved. 
+                        i‘m wishing you more wins, more growth, and more blessings this year. 
+                        sana ma-achieve mo lahat ng goals mo and maging happy ka sa lahat ng ginagawa mo.
+                    </p>
+                    <p>here‘s to brighter days ahead!</p>
+                    <div class="sender">
+                        With love,<br>
+                        arman & orens
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set current date automatically
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString(undefined, options);
+    </script>
+</body>
+</html>
   border-left: 100px solid transparent;
   border-right: 100px solid transparent;
   border-bottom: 60px solid #d4bfa3;
